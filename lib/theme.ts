@@ -1,12 +1,12 @@
 export const lightTheme = {
   background: '#FFFFFF',
-  surface: '#F5F5F5',
-  card: '#FFFFFF',
-  text: '#000000',
-  textSecondary: '#666666',
-  primary: '#2563EB',
-  primaryLight: '#3B82F6',
-  accent: '#8B5CF6',
+  surface: '#F8FAFC',
+  card: '#FDFDFD',
+  text: '#0B0B0D',
+  textSecondary: '#4B5563',
+  primary: '#111827',
+  primaryLight: '#1F2937',
+  accent: '#E5E7EB',
   border: '#E5E7EB',
   error: '#EF4444',
   success: '#10B981',
@@ -14,18 +14,18 @@ export const lightTheme = {
 };
 
 export const darkTheme = {
-  background: '#0F172A',
-  surface: '#1E293B',
-  card: '#1E293B',
-  text: '#F1F5F9',
-  textSecondary: '#94A3B8',
-  primary: '#3B82F6',
-  primaryLight: '#60A5FA',
-  accent: '#A78BFA',
-  border: '#334155',
+  background: '#050507',
+  surface: '#0B0D12',
+  card: '#0F1118',
+  text: '#F8FAFC',
+  textSecondary: '#9CA3AF',
+  primary: '#111827',
+  primaryLight: '#1F2937',
+  accent: '#1F2937',
+  border: '#111827',
   error: '#F87171',
   success: '#34D399',
-  shadow: 'rgba(0, 0, 0, 0.3)',
+  shadow: 'rgba(0, 0, 0, 0.32)',
 };
 
 export type Theme = typeof lightTheme;
