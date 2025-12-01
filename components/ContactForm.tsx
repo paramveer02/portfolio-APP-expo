@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import * as Linking from 'expo-linking';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -37,17 +38,22 @@ export const ContactForm = React.memo(() => {
   const onSubmit = async (data: ContactFormData) => {
     setIsSubmitting(true);
     try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      
+      const encodedBody = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`);
+      const mailtoUrl = `mailto:hello@paramvir.dev?subject=New Project Inquiry&body=${encodedBody}`;
+
+      const canOpen = await Linking.canOpenURL(mailtoUrl);
+      if (canOpen) {
+        await Linking.openURL(mailtoUrl);
+      }
+
       addContactSubmission(data);
-      
+
       Alert.alert(
-        'Success!',
-        'Thank you for your message. I will get back to you soon!',
+        'Message ready to send',
+        'Your message has been prepared in your email client so we can start right away.',
         [{ text: 'OK' }]
       );
-      
+
       reset();
     } catch (error) {
       Alert.alert('Error', 'Failed to send message. Please try again.');

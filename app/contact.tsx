@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Header } from '../components/Header';
 import { ContactForm } from '../components/ContactForm';
@@ -7,6 +7,7 @@ import { Section } from '../components/Section';
 import { Ionicons } from '@expo/vector-icons';
 import { useStore } from '../lib/store';
 import { lightTheme, darkTheme, spacing, borderRadius } from '../lib/theme';
+import * as Linking from 'expo-linking';
 
 export default function ContactScreen() {
   const theme = useStore((state) => state.theme);
@@ -16,24 +17,41 @@ export default function ContactScreen() {
     {
       icon: 'mail',
       label: 'Email',
-      value: 'paramvir.marwah@example.com',
+      value: 'hello@paramvir.dev',
+      url: 'mailto:hello@paramvir.dev?subject=Project%20Inquiry',
     },
     {
-      icon: 'location',
-      label: 'Location',
-      value: 'Available for Remote Work',
-    },
-    {
-      icon: 'logo-github',
-      label: 'GitHub',
-      value: 'github.com/paramvirmarwah',
+      icon: 'call',
+      label: 'Book a call',
+      value: '15-minute fit call',
+      url: 'https://calendly.com/paramvir-dev/intro',
     },
     {
       icon: 'logo-linkedin',
       label: 'LinkedIn',
-      value: 'linkedin.com/in/paramvirmarwah',
+      value: 'linkedin.com/in/paramvir-dev',
+      url: 'https://linkedin.com/in/paramvir-dev',
+    },
+    {
+      icon: 'logo-github',
+      label: 'GitHub',
+      value: 'github.com/paramvir-dev',
+      url: 'https://github.com/paramvir-dev',
+    },
+    {
+      icon: 'location',
+      label: 'Location',
+      value: 'Remote · Available worldwide',
     },
   ];
+
+  const handleLink = async (url?: string) => {
+    if (!url) return;
+    const canOpen = await Linking.canOpenURL(url);
+    if (canOpen) {
+      await Linking.openURL(url);
+    }
+  };
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top']}>
@@ -57,8 +75,11 @@ export default function ContactScreen() {
 
           <Section title="Contact Information">
             {contactInfo.map((info, index) => (
-              <View
+              <TouchableOpacity
                 key={index}
+                onPress={() => handleLink(info.url)}
+                disabled={!info.url}
+                activeOpacity={info.url ? 0.8 : 1}
                 style={[
                   styles.contactInfoCard,
                   { backgroundColor: colors.card, borderColor: colors.border },
@@ -74,7 +95,7 @@ export default function ContactScreen() {
                     {info.value}
                   </Text>
                 </View>
-              </View>
+              </TouchableOpacity>
             ))}
           </Section>
         </View>

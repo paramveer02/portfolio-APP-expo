@@ -12,28 +12,28 @@ export default function AboutScreen() {
   const colors = theme === 'light' ? lightTheme : darkTheme;
 
   const skills = [
-    { name: 'React', icon: 'logo-react' },
-    { name: 'Node.js', icon: 'logo-nodejs' },
-    { name: 'Python', icon: 'logo-python' },
     { name: 'TypeScript', icon: 'code-slash' },
-    { name: 'MongoDB', icon: 'server' },
-    { name: 'PostgreSQL', icon: 'server' },
-    { name: 'Django', icon: 'server' },
-    { name: 'React Native', icon: 'phone-portrait' },
+    { name: 'React / Next.js', icon: 'logo-react' },
+    { name: 'Expo / React Native', icon: 'phone-portrait' },
+    { name: 'AI Automation', icon: 'sparkles' },
+    { name: 'Node.js & Python', icon: 'logo-nodejs' },
+    { name: 'Serverless / Edge', icon: 'cloud-outline' },
+    { name: 'PostgreSQL / MongoDB', icon: 'server' },
+    { name: 'Design Systems', icon: 'color-palette-outline' },
   ];
 
   const experience = [
     {
-      title: 'Full Stack Developer',
+      title: 'Fractional Head of Engineering',
       company: 'Freelance',
-      period: '2022 - Present',
-      description: 'Building modern web and mobile applications for clients worldwide',
+      period: '2016 - Present',
+      description: 'Partnering with founders and product teams to ship automation-heavy web and mobile apps with measurable business outcomes.',
     },
     {
-      title: 'Backend Developer',
-      company: 'Tech Startup',
-      period: '2020 - 2022',
-      description: 'Developed scalable APIs and microservices using Python and Node.js',
+      title: 'Principal Engineer',
+      company: 'Product Teams & Agencies',
+      period: '2005 - 2016',
+      description: 'Built platforms across finance, media, and health with a focus on resilience, performance budgets, and secure defaults.',
     },
   ];
 
@@ -48,13 +48,14 @@ export default function AboutScreen() {
         <View style={styles.content}>
           <Section>
             <Text style={[styles.bioText, { color: colors.textSecondary }]}>
-              Hi, I'm <Text style={[styles.highlight, { color: colors.primary }]}>Paramvir Marwah</Text>, 
-              a passionate Full Stack Developer with 3 years of experience in building modern, 
-              scalable web and mobile applications.
+              Hi, I'm <Text style={[styles.highlight, { color: colors.primary }]}>Paramvir Marwah</Text>,
+              a full-stack software engineer with over 20 years of shipping production systems
+              across web, mobile, and AI automation.
             </Text>
             <Text style={[styles.bioText, { color: colors.textSecondary, marginTop: spacing.md }]}>
-              I specialize in the MERN stack, Python/Django, and React Native, combining creativity 
-              with technical expertise to deliver high-quality solutions that solve real-world problems.
+              I pair TypeScript-first delivery with automation pipelines that remove busywork.
+              Expect right-aligned CTAs, glassy motion design, and a build partner who knows how to navigate stores,
+              compliance, and continuous delivery.
             </Text>
           </Section>
 
